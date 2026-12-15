@@ -581,9 +581,6 @@ export function createApp(deps: AppDeps = {}) {
     const file = await store.getFile(id);
     if (!file || file.status === 'deleted') throw new HttpError(404, 'not_found', 'File not found.');
 
-    const downloaded = await telegram.download(file.bot_ref, file.telegram_file_id, c.req.header('range') ?? null);
-    await store.incrementViews(file.public_id).catch(() => undefined);
-
     const headers: Record<string, string> = {
       'Content-Type': file.mime_type,
       'Content-Disposition': `${isSafeInlineMime(file.mime_type) ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(file.original_name)}`,
@@ -591,13 +588,24 @@ export function createApp(deps: AppDeps = {}) {
       'Cache-Control': 'public, max-age=300',
       'Accept-Ranges': 'bytes',
     };
+
+    // HEAD (used by link preview bots and health checks): answer from stored
+    // metadata only. No Telegram fetch, no body, and no view counted.
+    if (c.req.method === 'HEAD') {
+      headers['Content-Length'] = String(file.size_bytes);
+      return c.body(null, 200, headers);
+    }
+
+    const downloaded = await telegram.download(file.bot_ref, file.telegram_file_id, c.req.header('range') ?? null);
+    await store.incrementViews(file.public_id).catch(() => undefined);
+
     if (downloaded.status === 206 && downloaded.contentRange) {
       headers['Content-Range'] = downloaded.contentRange;
       if (downloaded.contentLength) headers['Content-Length'] = downloaded.contentLength;
     } else {
       headers['Content-Length'] = String(file.size_bytes);
     }
-    return c.body(downloaded.body, downloaded.status as never, headers);
+    return c.body(downloaded.data, downloaded.status as never, headers);
   };
 
   app.get('/f/:id', serveFile);

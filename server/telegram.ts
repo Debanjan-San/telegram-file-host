@@ -1,8 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { createReadStream } from 'node:fs';
-import { mkdir, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { Readable } from 'node:stream';
 import type { AppConfig } from './config.js';
 import type { Store } from './types.js';
 
@@ -20,7 +18,10 @@ export interface TelegramUploadResult {
 }
 
 export interface TelegramDownload {
-  body: ReadableStream<Uint8Array>;
+  // Buffered bytes (files are capped at 20 MB). Returning a live upstream
+  // web stream through Hono's response handling intermittently fails with
+  // "Response body object should not be disturbed or locked" on Vercel.
+  data: ArrayBuffer;
   status: number;
   contentLength?: string | null;
   contentType?: string | null;
@@ -265,9 +266,9 @@ export class TelegramPool implements TelegramService {
     if (!response.ok && response.status !== 206) {
       throw new Error(`Telegram file download failed with HTTP ${response.status}`);
     }
-    if (!response.body) throw new Error('Telegram returned an empty file body');
+    const data = await response.arrayBuffer();
     return {
-      body: response.body,
+      data,
       status: response.status,
       contentLength: response.headers.get('content-length'),
       contentType: response.headers.get('content-type'),
@@ -322,13 +323,9 @@ export class MockTelegramService implements TelegramService {
   }
 
   async download(_botRef: string, fileId: string): Promise<TelegramDownload> {
-    const stream = createReadStream(this.pathFor(fileId));
-    await new Promise<void>((resolve, reject) => {
-      stream.once('open', resolve);
-      stream.once('error', reject);
-    });
+    const buf = await readFile(this.pathFor(fileId));
     return {
-      body: Readable.toWeb(stream) as ReadableStream<Uint8Array>,
+      data: buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer,
       status: 200,
     };
   }

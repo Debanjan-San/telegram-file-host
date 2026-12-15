@@ -105,6 +105,21 @@ describe('telegram file host API', () => {
     expect(afterDelete.status).toBe(404);
   });
 
+  it('answers HEAD requests from metadata without a body', async () => {
+    const app = await makeApp();
+    const uploadResponse = await app.request('/api/v1/upload', {
+      method: 'POST',
+      body: uploadForm(PNG_BYTES, 'pic.png'),
+    });
+    const uploaded = (await uploadResponse.json()) as UploadBody;
+
+    const head = await app.request(`/f/${uploaded.id}/pic.png`, { method: 'HEAD' });
+    expect(head.status).toBe(200);
+    expect(head.headers.get('content-type')).toContain('image/png');
+    expect(head.headers.get('content-length')).toBe(String(PNG_BYTES.length));
+    expect(await head.text()).toBe('');
+  });
+
   it('supports the Catbox-compatible plain-text upload endpoint', async () => {
     const app = await makeApp();
     const form = uploadForm(PNG_BYTES, 'cat.png');
