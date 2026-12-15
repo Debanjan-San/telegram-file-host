@@ -137,6 +137,12 @@ main > * { min-width: 0; }
 .steps { margin: 6px 0 12px; padding-left: 22px; color: #334155; display: grid; gap: 7px; line-height: 1.5; }
 .fineprint { color: var(--muted); font-size: 13.5px; margin-bottom: 0; line-height: 1.55; }
 
+.btn-link { text-decoration: none; display: inline-block; text-align: center; }
+.open-source-card p { color: var(--muted); line-height: 1.6; margin: 0; }
+.open-source-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.open-source-actions .primary.small { margin-top: 0; }
+.open-source-actions .ghost { margin-top: 0; }
+
 details { border-top: 1px solid var(--border); padding: 11px 0; min-width: 0; max-width: 100%; }
 details summary {
   cursor: pointer; font-weight: 600; padding: 6px 0; font-size: 15px;

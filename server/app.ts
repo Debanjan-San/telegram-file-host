@@ -623,8 +623,9 @@ export function createApp(deps: AppDeps = {}) {
           `.btn:hover{background:#1a68c9}.btn.secondary{background:#fff;border:1px solid #cbd5e1;color:#334155}` +
           `.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}code{word-break:break-all}` +
           `textarea{width:100%;background:#f8fafc;color:#334155;border:1px solid #e2e8f0;border-radius:10px;padding:10px;font-size:12.5px}` +
-          `details{margin-top:12px}summary{cursor:pointer;color:#1f7aec;font-weight:600}.big{font-size:52px;text-align:center;padding:16px 0 4px}</style></head>` +
-          `<body><div class="wrap">${body}</div></body></html>`;
+          `details{margin-top:12px}summary{cursor:pointer;color:#1f7aec;font-weight:600}.big{font-size:52px;text-align:center;padding:16px 0 4px}` +
+          `.preview-footer{text-align:center;color:#94a3b8;font-size:13px;margin-top:18px}.preview-footer a{color:#1f7aec}</style></head>` +
+          `<body><div class="wrap">${body}<p class="preview-footer">Hosted with <a href="/">FileDrop</a>. <a href="https://github.com/Debanjan-San/telegram-file-host" target="_blank" rel="noopener">Run your own instance on GitHub</a></p></div></body></html>`;
 
     if (!/^[A-Za-z0-9_-]{4,64}$/.test(id)) {
       return c.html(pageShell('Not found', '<div class="card"><h1>File not found</h1><p class="meta">This link does not exist or was removed.</p></div>'), 404);

@@ -1,6 +1,10 @@
 import { useRef, useState } from 'react';
 import { MAX_FILE_BYTES, uploadFile, type UploadResult } from './api';
 
+const GITHUB_URL = 'https://github.com/Debanjan-San/telegram-file-host';
+const DEPLOY_URL =
+  'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDebanjan-San%2Ftelegram-file-host&project-name=telegram-file-host&repository-name=telegram-file-host&env=TELEGRAM_BOT_TOKENS,TELEGRAM_CHANNEL_IDS,MONGODB_URI,BLOB_READ_WRITE_TOKEN,IP_SALT';
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -113,6 +117,7 @@ export default function App() {
         <nav className="topnav" aria-label="Main">
           <a href="#upload">Upload</a>
           <a href="#api">API</a>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>
           <span className="topnav-note">Max 20 MB</span>
         </nav>
       </header>
@@ -208,6 +213,18 @@ export default function App() {
           </p>
         </section>
 
+        <section className="card open-source-card">
+          <h2>Open source</h2>
+          <p>
+            FileDrop is built in the open under the MIT license. Star the repository,
+            report issues, fork the code, or deploy your own instance with one click.
+          </p>
+          <div className="open-source-actions">
+            <a className="primary small btn-link" href={GITHUB_URL} target="_blank" rel="noreferrer">View on GitHub</a>
+            <a className="ghost btn-link" href={DEPLOY_URL} target="_blank" rel="noreferrer">Deploy your own</a>
+          </div>
+        </section>
+
         <section className="card" id="api">
           <h2>API</h2>
           <p className="section-intro">
@@ -223,7 +240,10 @@ export default function App() {
         </section>
       </main>
 
-      <footer>FileDrop. Maximum 20 MB per file. Anonymous uploads are rate limited.</footer>
+      <footer>
+        FileDrop. Maximum 20 MB per file. Anonymous uploads are rate limited.{' '}
+        <a href={GITHUB_URL} target="_blank" rel="noreferrer">Source code on GitHub</a>
+      </footer>
     </div>
   );
 }
