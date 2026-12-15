@@ -1,0 +1,46 @@
+{
+  "name": "telegram-file-host",
+  "version": "1.0.0",
+  "description": "Catbox style anonymous file hosting up to 20 MB, stored in Telegram via the Bot API, hosted on Vercel with MongoDB Atlas metadata.",
+  "license": "MIT",
+  "author": "Debanjan-San",
+  "homepage": "https://telegram-host.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Debanjan-San/telegram-file-host.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Debanjan-San/telegram-file-host/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "start": "NODE_ENV=production tsx server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "tsc --noEmit && vitest run && vite build"
+  },
+  "dependencies": {
+    "@hono/node-server": "latest",
+    "@vercel/blob": "latest",
+    "hono": "latest",
+    "mongodb": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "tsx": "latest",
+    "typescript": "^5.9.3",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}
